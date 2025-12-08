@@ -2,6 +2,8 @@ import { app, BrowserWindow } from "electron";
 import path from "path";
 import os from "os";
 import { fileURLToPath } from "url";
+import { IPCMainRegister } from "./ipc-register";
+import type { IPCHandlers } from "./types/mainApi";
 
 // needed in case process is undefined under Linux
 const platform = process.platform || os.platform();
@@ -66,3 +68,20 @@ app.on("activate", () => {
     void createWindow();
   }
 });
+
+const ipcMainReg: IPCMainRegister = new IPCMainRegister();
+
+const IPCHandlers: IPCHandlers = {
+  invoke: {
+    hello(event, caller) {
+      return "world" + caller;
+    },
+  },
+  on: {
+    world(event, caller) {
+      console.log("receive world" + caller);
+    },
+  },
+};
+
+ipcMainReg.registerAll(IPCHandlers);

@@ -27,3 +27,20 @@
  *   }
  * }
  */
+
+import { contextBridge, ipcRenderer } from "electron";
+import type { IElectronAPI } from "./types/renderApi";
+
+const electronAPI: IElectronAPI = {
+  invoke(channel, ...args) {
+    return ipcRenderer.invoke(channel, ...args);
+  },
+  send(channel, ...args) {
+    ipcRenderer.send(channel, ...args);
+  },
+  on(channel, ...args) {
+    ipcRenderer.on(channel, ...args);
+  },
+};
+
+contextBridge.exposeInMainWorld("electronAPI", electronAPI);

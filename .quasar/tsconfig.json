@@ -9,11 +9,7 @@
     "isolatedModules": true,
     "module": "preserve",
     "noEmit": true,
-    "lib": [
-      "esnext",
-      "dom",
-      "dom.iterable"
-    ],
+    "lib": ["esnext", "dom", "dom.iterable"],
     "strict": true,
     "allowUnreachableCode": false,
     "allowUnusedLabels": false,
@@ -21,51 +17,21 @@
     "exactOptionalPropertyTypes": true,
     "noUncheckedIndexedAccess": true,
     "paths": {
-      "src": [
-        "./../src"
-      ],
-      "src/*": [
-        "./../src/*"
-      ],
-      "app": [
-        "./.."
-      ],
-      "app/*": [
-        "./../*"
-      ],
-      "components": [
-        "./../src/components"
-      ],
-      "components/*": [
-        "./../src/components/*"
-      ],
-      "layouts": [
-        "./../src/layouts"
-      ],
-      "layouts/*": [
-        "./../src/layouts/*"
-      ],
-      "pages": [
-        "./../src/pages"
-      ],
-      "pages/*": [
-        "./../src/pages/*"
-      ],
-      "assets": [
-        "./../src/assets"
-      ],
-      "assets/*": [
-        "./../src/assets/*"
-      ],
-      "boot": [
-        "./../src/boot"
-      ],
-      "boot/*": [
-        "./../src/boot/*"
-      ],
-      "stores": [
-        "./../src/stores"
-      ],
+      "src": ["./../src"],
+      "src/*": ["./../src/*"],
+      "app": ["./.."],
+      "app/*": ["./../*"],
+      "components": ["./../src/components"],
+      "components/*": ["./../src/components/*"],
+      "layouts": ["./../src/layouts"],
+      "layouts/*": ["./../src/layouts/*"],
+      "pages": ["./../src/pages"],
+      "pages/*": ["./../src/pages/*"],
+      "assets": ["./../src/assets"],
+      "assets/*": ["./../src/assets/*"],
+      "boot": ["./../src/boot"],
+      "boot/*": ["./../src/boot/*"],
+      "stores": ["./../src/stores"],
       "#q-app": [
         "./../node_modules/.pnpm/@quasar+app-vite@2.4.0_@types+node@20.19.25_eslint@9.39.1_quasar@2.18.6_rollup@4.53.3_s_7bbc3fa6db13341e2fbda9e6884382f6/node_modules/@quasar/app-vite/types/index.d.ts"
       ],
@@ -83,10 +49,7 @@
       ]
     }
   },
-  "include": [
-    "./**/*.d.ts",
-    "./../**/*"
-  ],
+  "include": ["./**/*.d.ts", "./../**/*"],
   "exclude": [
     "./../dist",
     "./../node_modules",
